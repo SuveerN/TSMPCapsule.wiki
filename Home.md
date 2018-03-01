@@ -4,7 +4,7 @@ _Caplets are classes that hook into the capsule and modify its behavior. A capsu
 
 This caplet overrides the default launch functionality of Capsule, uses the Capsule's meta-data together with TS/MP specific configuration to launch the application in the HPE NonStop Server's TS/MP environment.
 
-Just as any other Caplet, the main-class in the jar's manifest should be the full path of this class i.e. `TSMPCapsule`. This class will assume its TS/MP role only if the `mode` is set to the value TSMP. This makes it easy for the app developers to test the application package in a development environment such as Linux / Windows.
+Just as any other Caplet, the main-class in the jar's manifest should be the full path of this class i.e. `TSMPCapsule`. This class will assume its TS/MP role only if the `mode` is set to the value `TSMP`. This makes it easy for the app developers to test the application package in a development environment such as Linux / Windows.
 
 One of the ways to configure a generic Capsule is to have the configuration parameters as part of the manifest file in different sections. TSMPCapsule does not employ this method as there is chance of a single capsule jar being used to configure multiple TSMP runtime environments. Instead the capsule loads the configuration from a file. The file itself is in the format specified by `java.util.Properties`. The following are the keys that this Caplet recognizes.
 
@@ -28,13 +28,13 @@ A single Capsule jar (with TSMP Caplet) will result in configuration of a pathwa
 If the PATHMON in the configuration is already running, the Caplet will try to add SERVERCLASS to the existing PATHMON.
 
 1. **How does the TS/MP behaviour get triggered?**
-The TS/MP mode gets triggered when the system property capsule.mode is set to TSMP
+The TS/MP mode gets triggered when the system property `capsule.mode` is set to `TSMP`
 
 2. **What are the ways to pass configuration file?**
-The configuration file can be passed using system property tsmp.config.prop or the file can be placed in the META-INF folder of the jar that is being run
+The configuration file can be passed using system property `tsmp.config.prop` or the file can be placed in the META-INF folder of the jar that is being run
 
 3. **Can it be run on any platform?**
-No. It has to be run on a NonStop Server ONLY
+No. It has to be run on an HPE NonStop Server ONLY
 
 4. **Can this caplet configure processes in the Guardian Environment?**
 No. It can only configure Java processes and hence only in the OSS environment
